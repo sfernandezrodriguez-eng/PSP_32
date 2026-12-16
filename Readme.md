@@ -22,4 +22,3 @@ Programa en Java que solicita dos URLs por consola y las compara enviando 3 peti
 ## Declaración de uso de IA
 - **Herramienta utilizada:** Gemini.
 - **Para qué se usó:** estructurar la comparación entre dos webs con `HttpClient`, medir tiempos con `System.nanoTime()`, manejar errores sin *stack trace*, simplificar la lógica con `if / else` y redactar este `README.md`.
-- **Qué se revisó o cambió:** *(indica aquí si ajustaste algún mensaje, formato de decimales o captura en tu entorno)*.
