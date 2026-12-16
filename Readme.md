@@ -1,31 +1,36 @@
-# Inspector HTTP (`PeticionHttp.java`)
+# Comparador de Servicios (`ComparadorServicios.java`)
 
-Programa en Java que realiza peticiones HTTP `GET` mediante `java.net.http.HttpClient` con un tiempo límite de 4 segundos, muestra información sobre el estado y el tamaño de la respuesta, guarda el contenido cuando el código es `200` y gestiona los errores habituales sin mostrar trazas de error.
+Programa en Java que solicita dos URLs por consola y las compara enviando 3 peticiones HTTP `GET` a cada una mediante un único `java.net.http.HttpClient` con tiempo límite de 4 segundos, midiendo el tiempo medio de respuesta en milisegundos con `System.nanoTime()`, calculando el tamaño del cuerpo en caracteres y excluyendo de la comparación las webs que no respondan sin mostrar trazas de error (*stack traces*).
 
+## Requisitos
+- **JDK** compatible con `java.net.http.HttpClient` (Java 11 o superior).
+- Conexión a internet para consultar URLs remotas.
+
+## Compilación y ejecución
+Desde una terminal en la carpeta donde esté `ComparadorServicios.java`:
+
+```bash
+javac ComparadorServicios.java
+java ComparadorServicios
+```
 
 ## Funcionamiento
-1. Solicita al usuario una URL por consola (por ejemplo, `https://www.google.es`).
-2. Comprueba que la URL tenga formato válido, esquema (`http` o `https`) y *host*.
-3. Envía una petición `GET` usando `HttpClient` con tiempo límite de **4 segundos** (tanto en conexión como en recepción de respuesta) y seguimiento de redirecciones normal.
-4. Muestra por consola:
-   - Código de estado HTTP.
-   - Clasificación del código (`Éxito`, `Redirección`, `Error del cliente`, `Error del servidor` o `Código no estándar`).
-   - Número de caracteres del cuerpo de la respuesta.
-5. Si el código de estado es `200`, guarda el HTML recibido en `pagina.html` (codificación UTF-8).
-6. Si la URL está mal escrita, no hay conexión o se superan los 4 segundos, muestra un mensaje de error claro por `System.err` sin terminar con *stack trace*.
+1. Pide al usuario dos URLs distintas por consola (por ejemplo, `https://www.google.com` y `https://www.bing.com`).
+2. Crea un único `HttpClient` compartido para todas las peticiones con tiempo límite de conexión de 4 segundos y seguimiento normal de redirecciones.
+3. Comprueba el formato de cada URL (esquema y *host*) y realiza **3 peticiones `GET`** a cada web con tiempo límite de 4 segundos por petición, midiendo cada duración con `System.nanoTime()`.
+4. Calcula el **tiempo medio en milisegundos** y obtiene el **tamaño del cuerpo de la respuesta en caracteres**.
+5. Si ambas webs responden correctamente, muestra por consola:
+    - `La web más rápida ha sido: [URL] con una media de [X] ms`
+    - `La web con más contenido ha sido: [URL] con [X] caracteres`
+6. Si alguna web no responde (URL mal escrita, error de red o *timeout*), lo indica con un mensaje claro y **no la tiene en cuenta** en la comparación, sin mostrar *stack trace*.
 
 ## Capturas de ejecución
-- **URL correcta (`200`)** (`https://www.google.es`): guarda el contenido en `pagina.html`.
-  ![URL correcta 200](imagenes/Captura%20desde%202026-12-16%2008-37-14.png)
-- **URL mal escrita** (`www.google.es` sin protocolo): muestra mensaje de error claro sin traza de error.
-  ![URL mal escrita](imagenes/Captura%20desde%202026-12-16%2008-38-14.png)
-- **Tiempo de espera agotado** (`https://httpbin.org/delay/6`): supera el límite de 4 segundos y avisa sin traza de error.
-  ![Tiempo de espera agotado](imagenes/Captura%20desde%202026-12-16%2008-39-39.png)
-- **URL inexistente (`404`)** (`https://example.com/no-existe`): muestra código `404` y `Error del cliente`.
-  ![URL inexistente 404](imagenes/Captura%20desde%202026-12-16%2008-41-46.png)
-
-
+- **Dos webs que funcionan** (`https://www.google.com` y `https://www.bing.com`): muestra la más rápida y la de mayor contenido.
+  ![Dos webs funcionando](imagenes/captura1.png)
+- **Una web que no responde** (`https://noexiste.invalid`): avisa del fallo y excluye esa web de la comparación.
+  ![Web que no responde](imagenes/sintitulo2.png)
 
 ## Declaración de uso de IA
 - **Herramienta utilizada:** Gemini.
-- **Para qué se usó:** entender mediante este y los ejemplos lo nuevo de http (no vine ese dia asiq eu no sabia como funcionaba del todo) y redactar este `README.md`.
+- **Para qué se usó:** estructurar la comparación entre dos webs con `HttpClient`, medir tiempos con `System.nanoTime()`, manejar errores sin *stack trace*, simplificar la lógica con `if / else` y redactar este `README.md`.
+- **Qué se revisó o cambió:** *(indica aquí si ajustaste algún mensaje, formato de decimales o captura en tu entorno)*.
