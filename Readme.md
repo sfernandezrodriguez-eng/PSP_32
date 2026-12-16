@@ -2,17 +2,6 @@
 
 Programa en Java que solicita dos URLs por consola y las compara enviando 3 peticiones HTTP `GET` a cada una mediante un único `java.net.http.HttpClient` con tiempo límite de 4 segundos, midiendo el tiempo medio de respuesta en milisegundos con `System.nanoTime()`, calculando el tamaño del cuerpo en caracteres y excluyendo de la comparación las webs que no respondan sin mostrar trazas de error (*stack traces*).
 
-## Requisitos
-- **JDK** compatible con `java.net.http.HttpClient` (Java 11 o superior).
-- Conexión a internet para consultar URLs remotas.
-
-## Compilación y ejecución
-Desde una terminal en la carpeta donde esté `ComparadorServicios.java`:
-
-```bash
-javac ComparadorServicios.java
-java ComparadorServicios
-```
 
 ## Funcionamiento
 1. Pide al usuario dos URLs distintas por consola (por ejemplo, `https://www.google.com` y `https://www.bing.com`).
