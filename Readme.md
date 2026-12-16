@@ -22,7 +22,7 @@ Programa en Java que realiza peticiones HTTP `GET` mediante `java.net.http.HttpC
 - **Tiempo de espera agotado** (`https://httpbin.org/delay/6`): supera el límite de 4 segundos y avisa sin traza de error.
   ![Tiempo de espera agotado](imagenes/Captura%20desde%202026-12-16%2008-39-39.png)
 - **URL inexistente (`404`)** (`https://example.com/no-existe`): muestra código `404` y `Error del cliente`.
-  ![URL inexistente 404](imagenes/Captura%20desde%202026-12-16%2008-41-46.png)[cite: 3, 7, 8, 9, 11, 12]
+  ![URL inexistente 404](imagenes/Captura%20desde%202026-12-16%2008-41-46.png)
 
 
 
